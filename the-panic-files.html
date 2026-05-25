@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Panic Files — FiniteSpace.org</title>
+  <meta name="description" content="A documented record of how governments, media and economists manufacture demographic panic to justify pro-natalist agendas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark:   #27500A;
+      --green-mid:    #3B6D11;
+      --green-pale:   #EAF3DE;
+      --green-muted:  #C0DD97;
+      --cream:        #F7F5EF;
+      --cream-dark:   #EEE9DC;
+      --ink:          #1A1A14;
+      --ink-mid:      #3D3D30;
+      --ink-light:    #6B6B58;
+      --ink-faint:    #A8A894;
+      --white:        #FFFFFF;
+      --border:       rgba(60,60,40,0.12);
+      --border-mid:   rgba(60,60,40,0.22);
+      --red:          #A32D2D;
+      --red-pale:     #FCEBEB;
+      --red-mid:      #E24B4A;
+      --amber:        #BA7517;
+      --amber-pale:   #FAEEDA;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; font-size: 16px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,245,239,0.92); backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 60px;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--ink); text-decoration: none; }
+    .logo em { color: var(--green-mid); font-style: italic; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-links a.active { color: var(--green-mid); font-weight: 500; }
+    .nav-cta { font-size: 13px; font-weight: 500; padding: 7px 18px; border: 1px solid var(--green-mid); border-radius: 4px; color: var(--green-mid); background: transparent; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .nav-cta:hover { background: var(--green-mid); color: var(--white); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 80px 48px 64px;
+      background: #1A0A0A;
+      color: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 60% at 80% 50%, rgba(162,45,45,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase;
+      color: #F09595; margin-bottom: 20px; display: block;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px); font-weight: 600;
+      line-height: 1.1; letter-spacing: -1.5px;
+      max-width: 680px; margin-bottom: 24px;
+    }
+    .page-hero h1 em { font-style: italic; color: #F09595; }
+    .page-hero p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.85; }
+    .hero-note {
+      margin-top: 28px; padding: 16px 20px;
+      background: rgba(255,255,255,0.05); border-left: 3px solid rgba(240,149,149,0.5);
+      border-radius: 0 4px 4px 0; max-width: 560px;
+      font-size: 13px; color: rgba(255,255,255,0.5); font-style: italic; line-height: 1.7;
+    }
+
+    /* COUNTER */
+    .counter-bar {
+      background: var(--white); border-bottom: 0.5px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .counter-cell {
+      padding: 28px 48px; border-right: 0.5px solid var(--border); text-align: center;
+    }
+    .counter-cell:last-child { border-right: none; }
+    .counter-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 600; color: var(--red); display: block;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .counter-label { font-size: 13px; color: var(--ink-light); }
+
+    /* MAIN */
+    .main { padding: 72px 48px; }
+    .intro-block { max-width: 680px; margin: 0 auto 64px; text-align: center; }
+    .intro-block p { font-size: 16px; font-weight: 300; color: var(--ink-light); line-height: 1.85; }
+
+    /* FILTER TABS */
+    .filters {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px;
+      border-bottom: 0.5px solid var(--border); padding-bottom: 20px;
+    }
+    .filter-btn {
+      font-size: 12px; font-weight: 500; padding: 6px 16px;
+      border: 0.5px solid var(--border-mid); border-radius: 99px;
+      background: transparent; color: var(--ink-light); cursor: pointer;
+      transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn:hover { border-color: var(--ink-light); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    /* NEWS GRID */
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 48px; }
+    .news-card {
+      background: var(--white); padding: 28px 24px;
+      position: relative; transition: background 0.15s;
+    }
+    .news-card:hover { background: #FFF8F8; }
+    .news-card-country {
+      font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .news-card-country::before {
+      content: ''; display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+      flex-shrink: 0;
+    }
+    .news-card-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 600; line-height: 1.35;
+      color: var(--ink); margin-bottom: 14px; letter-spacing: -0.2px;
+    }
+    .news-card-context {
+      font-size: 13px; color: var(--ink-light); line-height: 1.7; font-weight: 300;
+      margin-bottom: 16px;
+    }
+    .news-card-reality {
+      padding: 12px 14px;
+      background: var(--green-pale); border-left: 3px solid var(--green-mid);
+      border-radius: 0 4px 4px 0;
+      font-size: 12px; color: var(--green-dark); line-height: 1.65; font-weight: 400;
+    }
+    .news-card-reality strong { font-weight: 500; }
+    .news-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--border);
+    }
+    .news-source { font-size: 11px; color: var(--ink-faint); font-weight: 500; letter-spacing: 0.3px; }
+    .news-year {
+      font-size: 11px; color: var(--ink-faint);
+      background: var(--cream-dark); padding: 2px 8px; border-radius: 99px;
+    }
+
+    /* FEATURED CARD (full width) */
+    .news-card.featured {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 32px; padding: 36px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .featured-left .news-card-headline { font-size: 22px; margin-bottom: 16px; }
+    .featured-right { display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* PATTERN SECTION */
+    .pattern-section {
+      background: var(--ink); color: var(--white);
+      padding: 72px 48px; margin-top: 0;
+    }
+    .pattern-tag { font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: #F09595; margin-bottom: 16px; display: block; }
+    .pattern-title { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; line-height: 1.2; letter-spacing: -0.6px; margin-bottom: 48px; max-width: 560px; }
+    .pattern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pattern-card {
+      background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 28px 24px;
+    }
+    .pattern-num { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 600; color: rgba(240,149,149,0.25); line-height: 1; margin-bottom: 12px; letter-spacing: -2px; }
+    .pattern-card h3 { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 10px; }
+    .pattern-card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 300; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: var(--ink-faint); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-top: 0.5px solid rgba(255,255,255,0.08); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--white); }
+    .footer-logo em { color: var(--green-muted); font-style: italic; }
+    footer p { font-size: 12px; }
+    footer a { color: var(--ink-faint); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .page-hero > * { opacity: 0; animation: fadeUp 0.6s forwards; }
+    .page-hero > *:nth-child(1) { animation-delay: 0.1s; }
+    .page-hero > *:nth-child(2) { animation-delay: 0.25s; }
+    .page-hero > *:nth-child(3) { animation-delay: 0.4s; }
+    .page-hero > *:nth-child(4) { animation-delay: 0.5s; }
+
+    @media (max-width: 900px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card.featured { grid-template-columns: 1fr; }
+      .pattern-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; } .nav-links { display: none; }
+      .page-hero { padding: 60px 24px 48px; }
+      .counter-bar { grid-template-columns: 1fr; }
+      .counter-cell { border-right: none; border-bottom: 0.5px solid var(--border); }
+      .main { padding: 48px 24px; }
+      .pattern-section { padding: 56px 24px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">finite<em>space</em>.org</a>
+  <ul class="nav-links">
+    <li><a href="index.html#the-problem">The problem</a></li>
+    <li><a href="what-you-can-do.html">What you can do</a></li>
+    <li><a href="the-panic-files.html" class="active">The panic files</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="what-you-can-do.html" class="nav-cta">Take action →</a>
+</nav>
+
+<div class="page-hero">
+  <span class="page-hero-tag">The panic files</span>
+  <h1>Governments and media have been <em>manufacturing</em> demographic crisis for decades.</h1>
+  <p>These are real headlines, real policies, and real statements from real governments and news outlets. We have added only one thing: the context they chose to leave out.</p>
+  <div class="hero-note">All headlines and data on this page are sourced from verifiable, publicly available news reports. Sources are indicated on each card. No content has been fabricated or misattributed.</div>
+</div>
+
+<div class="counter-bar">
+  <div class="counter-cell">
+    <span class="counter-num">$300B+</span>
+    <p class="counter-label">Spent by South Korea on pro-natalist policy since 2006 — birth rates kept falling</p>
+  </div>
+  <div class="counter-cell">
+    <span class="counter-num">$25B+</span>
+    <p class="counter-label">Spent by Hungary on natalist incentives since 2010 — fertility barely moved</p>
+  </div>
+  <div class="counter-cell">
+    <span class="counter-num">5%</span>
+    <p class="counter-label">Of GDP Hungary dedicates to pro-natalist policy — one of the highest rates in the world</p>
+  </div>
+</div>
+
+<div class="main">
+  <div class="intro-block">
+    <p>The pattern is consistent across countries and decades: a government or media outlet declares a "crisis" because fewer children are being born. Billions are spent on incentives. Birth rates barely respond. The planet, however, gets no relief. Read the headlines. Read the reality. Draw your own conclusions.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active">All cases</button>
+    <button class="filter-btn">Japan</button>
+    <button class="filter-btn">South Korea</button>
+    <button class="filter-btn">China & India</button>
+    <button class="filter-btn">Europe</button>
+    <button class="filter-btn">Policy failures</button>
+  </div>
+
+  <div class="news-grid">
+
+    <!-- FEATURED -->
+    <div class="news-card featured">
+      <div class="featured-left">
+        <div class="news-card-country">Japan</div>
+        <div class="news-card-headline">"Japan's Prime Minister calls population decline a quiet emergency — pledges free childcare and flexible work hours"</div>
+        <div class="news-card-context">Japan's population fell by 908,574 people in 2024 — the 16th consecutive year of decline. The PM declared a national emergency and announced a new government agency dedicated exclusively to reversing birth rates.</div>
+      </div>
+      <div class="featured-right">
+        <div class="news-card-reality">
+          <strong>The reality:</strong> Japan's GDP per capita has grown consistently throughout its population decline. The country has the world's highest life expectancy, some of its highest human development indicators, and is a global leader in robotics and automation — precisely the technologies that make "more workers" unnecessary. The emergency is fiscal, not civilizational.
+        </div>
+        <div class="news-card-meta">
+          <span class="news-source">Newsweek / AFP</span>
+          <span class="news-year">2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">Japan</div>
+      <div class="news-card-headline">"Japan's birth rate falls to lowest since records began in 1899"</div>
+      <div class="news-card-context">686,061 births were recorded in 2024 — the lowest figure in recorded Japanese history. Headlines worldwide treated this as unambiguous catastrophe.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> Japan has nearly 4 million abandoned homes due to a shrinking population — and its ecosystems are recovering in depopulated rural areas. A smaller Japan is not automatically a worse Japan.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">AFP / Daily Sabah</span>
+        <span class="news-year">2025</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">South Korea</div>
+      <div class="news-card-headline">"South Korea declares Population National Crisis — establishes Ministry for Population Strategy"</div>
+      <div class="news-card-context">With a fertility rate of 0.72 in 2023 — the lowest ever recorded for any country — South Korea's government declared a national emergency and created an entire ministry devoted to increasing births.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> South Korea's GDP per capita is roughly 10 times higher than in 1980 — achieved during a period of continuous fertility decline. The country's economic miracle happened alongside fewer births, not because of more.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">Georgetown Journal / Statistics Korea</span>
+        <span class="news-year">2024</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">South Korea</div>
+      <div class="news-card-headline">"Seoul hosts government-funded speed-dating events to boost birth rates"</div>
+      <div class="news-card-context">The Seoul city government organized Valentine's Day speed-dating events as part of an official initiative to help singles meet, marry, and have children. One in five births in Seoul in 2024 involved state-funded fertility procedures.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> South Korea has spent over $300 billion on pro-natalist policy since 2006. The fertility rate in 2024 was 0.75 — marginally above its record low. The money did not work. The narrative continues.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">UPI / Newsweek</span>
+        <span class="news-year">2025</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">China & India</div>
+      <div class="news-card-headline">"India surpasses China as world's most populous country — China must react"</div>
+      <div class="news-card-context">In April 2023, India's population surpassed China's 1.4 billion. Global media framed it as a geopolitical and economic inflection point requiring a Chinese policy response. China's foreign ministry stressed its "quality" population dividend.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> Combined, China and India represent 2.8 billion people — over a third of humanity — on a planet already using 1.7 times its regenerative capacity. The framing of "more is competitive advantage" ignores planetary limits entirely.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">UN DESA / CNN / Wall Street Journal</span>
+        <span class="news-year">2023</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">China</div>
+      <div class="news-card-headline">"China reverses one-child policy — now offers incentives for three children"</div>
+      <div class="news-card-context">After decades enforcing a one-child policy that reduced its fertility rate dramatically, China reversed course in 2021 — raising the limit to three children and offering cash incentives, housing benefits and tax breaks to encourage more births.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> China's one-child policy, while coercive and rights-violating, demonstrably reduced population pressure. The reversal — driven by economic growth anxiety — is a policy U-turn with no environmental justification whatsoever.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">Reuters / UPI</span>
+        <span class="news-year">2021–2023</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">Hungary</div>
+      <div class="news-card-headline">"Hungary spends 5% of GDP on pro-natalist policy — one of the most aggressive in the world"</div>
+      <div class="news-card-context">Hungary's government under Viktor Orbán has made increasing birth rates a national priority, offering mortgage relief, lifetime tax exemptions and large cash payments to mothers of four or more children. The program is presented as a model for Europe.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> Despite spending over $25 billion since 2010, Hungary's total fertility rate moved from 1.23 to roughly 1.52 — still well below replacement level. The policy transfers massive public wealth toward population growth with minimal demographic impact.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">Newsweek / Financial Times</span>
+        <span class="news-year">2019–2025</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">Japan</div>
+      <div class="news-card-headline">"Japan could face shortage of 11 million workers by 2040 due to shrinking population"</div>
+      <div class="news-card-context">A Tokyo-based think tank projected an 11 million worker shortfall by 2040, based on current demographic trends. The finding was widely cited as evidence of impending economic collapse.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> Japan is also a world leader in industrial robotics, AI adoption, and automation research. The "worker shortage" framing assumes a static economy. In a dynamic economy, fewer workers with better technology is not a crisis — it is a transition.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">Recruit Works Institute / Al Jazeera</span>
+        <span class="news-year">2024</span>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-country">Europe</div>
+      <div class="news-card-headline">"Poland, Italy and Russia launch cash-per-baby programs to reverse population decline"</div>
+      <div class="news-card-context">Multiple European governments introduced direct cash payments for each child born — Poland's "500+" program, Italy's "baby bonus," and Russia's "maternity capital" among the most prominent — framed as responses to existential demographic decline.</div>
+      <div class="news-card-reality">
+        <strong>The reality:</strong> Birth rates across all these countries have remained stubbornly below replacement level despite years of payments. The programs redistribute public money without achieving their stated goal — while the planet continues to exceed its carrying capacity.
+      </div>
+      <div class="news-card-meta">
+        <span class="news-source">Euronews / BBC / Reuters</span>
+        <span class="news-year">2016–2025</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PATTERN SECTION -->
+<div class="pattern-section">
+  <span class="pattern-tag">The recurring pattern</span>
+  <h2 class="pattern-title">Every case follows the same script.</h2>
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="pattern-num">01</div>
+      <h3>Declare a crisis</h3>
+      <p>Birth rates fall. A government or economist frames it as an emergency — economic collapse, pension failure, civilizational decline. The framing skips environmental context entirely.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-num">02</div>
+      <h3>Spend billions</h3>
+      <p>Cash payments, tax breaks, housing benefits and fertility clinics are funded by taxpayers. The programs are presented as obvious solutions. Independent economists note they rarely work.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-num">03</div>
+      <h3>Birth rates barely move</h3>
+      <p>Women make reproductive decisions based on culture, economics, autonomy and opportunity — not government checks. The fertility rate ticks up marginally, if at all. The spending continues.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-num">04</div>
+      <h3>Planet gets no mention</h3>
+      <p>In virtually every piece of demographic panic coverage, the phrase "ecological footprint" does not appear. Neither do "carrying capacity," "resource depletion," or "biodiversity." The environment is the missing variable.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-num">05</div>
+      <h3>Automation is ignored</h3>
+      <p>The entire economic case for population growth rests on "we need more workers." But every major economy is simultaneously investing in AI and robotics to replace those workers. The contradiction is never addressed.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-num">06</div>
+      <h3>Repeat</h3>
+      <p>A new government takes office. A new "crisis" is declared. New billions are committed. The script runs again. The planet continues to operate at 1.7 times its regenerative capacity.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">finite<em>space</em>.org</div>
+  <p>Educational content. Not affiliated with any political group.</p>
+  <p><a href="#">Privacy</a> · <a href="#">Contact</a> · © 2026</p>
+</footer>
+
+</body>
+</html>

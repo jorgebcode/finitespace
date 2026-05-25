@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What You Can Do — FiniteSpace.org</title>
+  <meta name="description" content="Concrete, powerful actions you can take to support a sustainable human population — from personal choices to systemic change." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark:   #27500A;
+      --green-mid:    #3B6D11;
+      --green-light:  #639922;
+      --green-pale:   #EAF3DE;
+      --green-muted:  #C0DD97;
+      --cream:        #F7F5EF;
+      --cream-dark:   #EEE9DC;
+      --ink:          #1A1A14;
+      --ink-mid:      #3D3D30;
+      --ink-light:    #6B6B58;
+      --ink-faint:    #A8A894;
+      --white:        #FFFFFF;
+      --border:       rgba(60,60,40,0.12);
+      --border-mid:   rgba(60,60,40,0.22);
+      --amber:        #BA7517;
+      --amber-pale:   #FAEEDA;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; font-size: 16px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,245,239,0.92); backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 60px;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--ink); text-decoration: none; }
+    .logo em { color: var(--green-mid); font-style: italic; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-links a.active { color: var(--green-mid); font-weight: 500; }
+    .nav-cta { font-size: 13px; font-weight: 500; padding: 7px 18px; border: 1px solid var(--green-mid); border-radius: 4px; color: var(--green-mid); background: transparent; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .nav-cta:hover { background: var(--green-mid); color: var(--white); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 80px 48px 64px;
+      background: var(--green-dark);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(99,153,34,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--green-muted); margin-bottom: 20px; display: block;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px); font-weight: 600;
+      line-height: 1.1; letter-spacing: -1.5px;
+      max-width: 640px; margin-bottom: 24px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--green-muted); }
+    .page-hero p { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.7); max-width: 520px; line-height: 1.8; }
+
+    /* SECTIONS */
+    section { padding: 80px 48px; }
+    .section-tag { font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 16px; display: block; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 38px); font-weight: 600; line-height: 1.2; letter-spacing: -0.6px; color: var(--ink); margin-bottom: 12px; }
+    .section-intro { font-size: 16px; font-weight: 300; color: var(--ink-light); max-width: 560px; line-height: 1.8; margin-bottom: 56px; }
+
+    /* ACTION LEVELS */
+    .action-level { margin-bottom: 72px; }
+    .level-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--green-mid); border-bottom: 1.5px solid var(--green-muted);
+      padding-bottom: 12px; margin-bottom: 32px; width: 100%;
+    }
+    .level-num {
+      width: 24px; height: 24px; background: var(--green-pale); border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; color: var(--green-dark);
+    }
+
+    .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .action-card {
+      background: var(--white); border: 0.5px solid var(--border);
+      border-radius: 8px; padding: 28px 24px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .action-card:hover { border-color: var(--green-muted); transform: translateY(-2px); }
+    .action-card-icon {
+      font-size: 24px; margin-bottom: 16px; display: block;
+      width: 44px; height: 44px; background: var(--green-pale);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .action-card-icon svg { width: 22px; height: 22px; stroke: var(--green-mid); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .action-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.2px; }
+    .action-card p { font-size: 14px; color: var(--ink-light); line-height: 1.75; font-weight: 300; }
+    .action-card .impact {
+      display: inline-block; margin-top: 16px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.5px;
+      padding: 4px 10px; border-radius: 99px;
+    }
+    .impact-high { background: var(--green-pale); color: var(--green-dark); }
+    .impact-mid  { background: var(--amber-pale); color: var(--amber); }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 0.5px solid var(--border); margin: 0 48px; }
+
+    /* ORGS SECTION */
+    .orgs-section { background: var(--green-dark); color: var(--white); padding: 80px 48px; }
+    .orgs-tag { font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: var(--green-muted); margin-bottom: 16px; display: block; }
+    .orgs-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 38px); font-weight: 600; line-height: 1.2; letter-spacing: -0.6px; margin-bottom: 12px; }
+    .orgs-intro { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.65); max-width: 560px; line-height: 1.8; margin-bottom: 48px; }
+    .orgs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .org-card {
+      background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.15);
+      border-radius: 8px; padding: 32px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .org-card:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.25); }
+    .org-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .org-location { font-size: 12px; color: var(--green-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; font-weight: 500; }
+    .org-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.75; font-weight: 300; margin-bottom: 24px; }
+    .org-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 500; color: var(--green-muted);
+      text-decoration: none; border-bottom: 0.5px solid rgba(192,221,151,0.4);
+      padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .org-link:hover { color: var(--white); border-color: var(--white); }
+    .org-link svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: var(--ink-faint); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--white); }
+    .footer-logo em { color: var(--green-muted); font-style: italic; }
+    footer p { font-size: 12px; }
+    footer a { color: var(--ink-faint); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .page-hero > * { opacity: 0; animation: fadeUp 0.6s forwards; }
+    .page-hero > *:nth-child(1) { animation-delay: 0.1s; }
+    .page-hero > *:nth-child(2) { animation-delay: 0.25s; }
+    .page-hero > *:nth-child(3) { animation-delay: 0.4s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; } .nav-links { display: none; }
+      .page-hero { padding: 60px 24px 48px; }
+      section { padding: 56px 24px; }
+      .actions-grid { grid-template-columns: 1fr; }
+      .orgs-section { padding: 56px 24px; }
+      .orgs-grid { grid-template-columns: 1fr; }
+      .divider { margin: 0 24px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">finite<em>space</em>.org</a>
+  <ul class="nav-links">
+    <li><a href="index.html#the-problem">The problem</a></li>
+    <li><a href="what-you-can-do.html" class="active">What you can do</a></li>
+    <li><a href="the-panic-files.html">The panic files</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="the-panic-files.html" class="nav-cta">The panic files →</a>
+</nav>
+
+<div class="page-hero">
+  <span class="page-hero-tag">What you can do</span>
+  <h1>Your choices are the most <em>powerful</em> lever we have.</h1>
+  <p>Population change doesn't happen through policy alone. It happens through millions of individual decisions, made freely, with full information — and without social pressure telling you otherwise.</p>
+</div>
+
+<section>
+  <span class="section-tag">Two levels of impact</span>
+  <h2 class="section-title">From personal choices to systemic change</h2>
+  <p class="section-intro">Every action here is voluntary, evidence-based, and grounded in respect for individual autonomy. There is no single right path — but there are paths that matter more than others.</p>
+
+  <!-- Level 1 -->
+  <div class="action-level">
+    <div class="level-label">
+      <span class="level-num">1</span>
+      Personal decisions
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Choose freely — and consciously</h3>
+        <p>The decision to have children, fewer children, or none at all is deeply personal. What matters is that it is genuinely yours — free from social pressure, family expectation, or cultural default. Question the "when are you having kids?" assumption. It is not a given.</p>
+        <span class="impact impact-high">Highest individual impact</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <h3>Normalize the child-free choice</h3>
+        <p>One of the most powerful things you can do is simply talk about it openly. Normalizing the choice to not have children — or to stop at one — removes the stigma that silences millions. Representation changes culture faster than policy does.</p>
+        <span class="impact impact-high">High social impact</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Consider adoption</h3>
+        <p>Millions of children around the world already exist and need families. Adoption is not a consolation prize — it is a profound and meaningful way to build a family that expands love without expanding the population headcount.</p>
+        <span class="impact impact-high">Direct impact</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Educate yourself on reproductive rights</h3>
+        <p>Access to contraception and family planning education is still severely limited in large parts of the world. Understanding this landscape — and the politics around it — is the first step to supporting change where it's most needed.</p>
+        <span class="impact impact-mid">Knowledge impact</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Reduce your consumption footprint</h3>
+        <p>Population size and per-capita consumption are two sides of the same equation. Even without changing family size, reducing what you consume — food, energy, goods — directly reduces your ecological footprint. Both levers matter.</p>
+        <span class="impact impact-mid">Compounding effect</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Talk about it without apology</h3>
+        <p>Population is one of the most taboo topics in environmental discourse. Many activists avoid it entirely out of fear of controversy. Breaking that silence — calmly, with data, in your own circles — is an act of genuine courage and consequence.</p>
+        <span class="impact impact-mid">Cultural impact</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level 2 -->
+  <div class="action-level">
+    <div class="level-label">
+      <span class="level-num">2</span>
+      Systemic action
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Question pro-natalist media narratives</h3>
+        <p>When you see a headline declaring a "birth rate crisis" or an "aging population emergency" — ask who benefits from that framing. Push back in comments, in conversations, on social media. The narrative only holds if it goes unchallenged.</p>
+        <span class="impact impact-high">Narrative impact</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Vote against natalist subsidies</h3>
+        <p>Many governments offer direct cash payments per child, tax credits, and housing benefits tied to birth rates. These policies transfer public resources toward population growth. Knowing your government's policy — and voting accordingly — is systemic action at its most direct.</p>
+        <span class="impact impact-high">Policy impact</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Support reproductive health access globally</h3>
+        <p>The regions with the highest population growth rates are also those with the least access to contraception, education, and women's rights. Supporting organizations that work in these areas has a multiplier effect that no individual choice can match.</p>
+        <span class="impact impact-high">Multiplier effect</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Push for automation-forward economic policy</h3>
+        <p>The main argument for population growth is that we need more workers to support aging populations. That argument collapses in an era of AI and automation. Advocate for pension reform and technology-forward labor policy instead of more births.</p>
+        <span class="impact impact-mid">Long-term leverage</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h3>Share credible information</h3>
+        <p>Share well-sourced articles, data, and thoughtful perspectives with people in your life. You do not need to convert anyone — planting doubt in a confident assumption is enough. The goal is for more people to ask "wait, is that actually true?"</p>
+        <span class="impact impact-mid">Ripple effect</span>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Support the organizations doing this work</h3>
+        <p>There are dedicated, rigorous organizations working on population sustainability — through research, advocacy and on-the-ground programs. Financial support, even small, is direct action. See below for our recommended starting points.</p>
+        <span class="impact impact-mid">Institutional leverage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ORGS -->
+<div class="orgs-section">
+  <span class="orgs-tag">Organizations doing the work</span>
+  <h2 class="orgs-title">Where to direct your support</h2>
+  <p class="orgs-intro">Two organizations with decades of track record, grounded in evidence, human rights, and genuine commitment to a sustainable population — without coercion, without politics.</p>
+  <div class="orgs-grid">
+    <div class="org-card">
+      <div class="org-name">Population Matters</div>
+      <div class="org-location">United Kingdom · Founded 1991</div>
+      <p class="org-desc">A UK-based charity working at the intersection of population, environmental sustainability, and human rights — including women's empowerment and reproductive health. Their approach is evidence-based, choice-driven, and explicitly non-coercive. Patron: Sir David Attenborough.</p>
+      <a href="https://populationmatters.org" target="_blank" rel="noopener noreferrer" class="org-link">
+        Visit populationmatters.org
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+    <div class="org-card">
+      <div class="org-name">Population Balance</div>
+      <div class="org-location">United States · Founded 1991</div>
+      <p class="org-desc">Formerly World Population Balance, this US non-profit connects the dots between pronatalism, social inequality, and ecological overshoot. Their anti-oppression framework is unique globally — empowering informed, liberated choices while challenging the systems that pressure people into parenthood.</p>
+      <a href="https://populationbalance.org" target="_blank" rel="noopener noreferrer" class="org-link">
+        Visit populationbalance.org
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">finite<em>space</em>.org</div>
+  <p>Educational content. Not affiliated with any political group.</p>
+  <p><a href="#">Privacy</a> · <a href="#">Contact</a> · © 2026</p>
+</footer>
+
+</body>
+</html>

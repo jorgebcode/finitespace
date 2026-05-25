@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FiniteSpace.org — A finite planet. A conscious choice.</title>
+  <meta name="description" content="The resources of Earth are finite. Voluntary and conscious decisions about population growth are the most powerful lever we have." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark:   #27500A;
+      --green-mid:    #3B6D11;
+      --green-light:  #639922;
+      --green-pale:   #EAF3DE;
+      --green-muted:  #C0DD97;
+      --cream:        #F7F5EF;
+      --cream-dark:   #EEE9DC;
+      --ink:          #1A1A14;
+      --ink-mid:      #3D3D30;
+      --ink-light:    #6B6B58;
+      --ink-faint:    #A8A894;
+      --white:        #FFFFFF;
+      --border:       rgba(60,60,40,0.12);
+      --border-mid:   rgba(60,60,40,0.22);
+      --amber:        #BA7517;
+      --amber-pale:   #FAEEDA;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,245,239,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 60px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.2px;
+    }
+    .logo em { color: var(--green-mid); font-style: italic; }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-light);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 18px;
+      border: 1px solid var(--green-mid);
+      border-radius: 4px;
+      color: var(--green-mid);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--green-mid); color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 48px 64px;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 80%, rgba(99,153,34,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 20%, rgba(59,109,17,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      border: 0.5px solid var(--green-muted);
+      background: var(--green-pale);
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-eyebrow svg { width: 12px; height: 12px; fill: var(--green-mid); }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+      max-width: 760px;
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green-mid);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .btn-primary {
+      padding: 13px 28px;
+      background: var(--green-mid);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-ghost {
+      padding: 13px 28px;
+      background: transparent;
+      color: var(--ink-mid);
+      border: 0.5px solid var(--border-mid);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--ink-mid); color: var(--ink); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      background: var(--white);
+    }
+    .stat-cell {
+      padding: 32px 48px;
+      border-right: 0.5px solid var(--border);
+      text-align: center;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--green-mid);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--ink-light);
+      font-weight: 400;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 48px; }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+      max-width: 580px;
+      margin-bottom: 16px;
+    }
+    .section-intro {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+
+    /* ── THE PROBLEM — BLOCK 1: PLANETARY LIMITS ── */
+    #the-problem { background: var(--cream); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 80px;
+    }
+    .card {
+      background: var(--white);
+      padding: 36px 32px;
+      transition: background 0.2s;
+    }
+    .card:hover { background: var(--green-pale); }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--green-pale);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--green-mid);
+    }
+    .card-icon svg { width: 20px; height: 20px; stroke: var(--green-mid); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .card .card-stat {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      background: var(--green-pale);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    /* ── THE PROBLEM — BLOCK 2: ECONOMIC MYTH ── */
+    .myth-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .myth-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .myth-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .myth-intro {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .myth-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .myth-card:hover {
+      border-color: var(--border-mid);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    }
+    .myth-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--amber);
+    }
+    .myth-card-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--cream-dark);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -2px;
+    }
+    .myth-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: -0.2px;
+    }
+    .myth-card p {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .myth-card blockquote {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: var(--amber-pale);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 4px 4px 0;
+      font-size: 13px;
+      color: var(--ink-mid);
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .myth-card blockquote strong {
+      font-style: normal;
+      font-weight: 500;
+      color: var(--amber);
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 0.5px solid var(--border);
+      margin: 72px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--ink-faint);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--white);
+    }
+    .footer-logo em { color: var(--green-muted); font-style: italic; }
+    footer p { font-size: 12px; }
+    footer a { color: var(--ink-faint); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px 48px; min-height: 70vh; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat-cell { border-right: none; border-bottom: 0.5px solid var(--border); }
+      section { padding: 64px 24px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .myth-grid { grid-template-columns: 1fr; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">finite<em>space</em>.org</a>
+  <ul class="nav-links">
+    <li><a href="#the-problem">The problem</a></li>
+    <li><a href="what-you-can-do.html">What you can do</a></li>
+    <li><a href="the-panic-files.html">The panic files</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="the-panic-files.html" class="nav-cta">The panic files →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20M2 12h20M12 2c-2.8 3-4 6-4 10s1.2 7 4 10M12 2c2.8 3 4 6 4 10s-1.2 7-4 10"/></svg>
+    A finite planet. A conscious choice.
+  </div>
+  <h1>Our planet has <em>limits.</em><br>Our growth does not have to.</h1>
+  <p class="hero-sub">
+    Earth's resources are finite. The most powerful lever we have is voluntary, informed decision-making — free from economic myths and political pressure.
+  </p>
+  <div class="hero-btns">
+    <a href="#the-problem" class="btn-primary">Explore the problem</a>
+    <a href="#about" class="btn-ghost">About this project</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <span class="stat-num">8.1B</span>
+    <p class="stat-label">People on Earth today</p>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">1.7×</span>
+    <p class="stat-label">Our current ecological footprint vs. capacity</p>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">10B+</span>
+    <p class="stat-label">Projected population by 2100</p>
+  </div>
+</div>
+
+<!-- THE PROBLEM -->
+<section id="the-problem">
+  <span class="section-tag">The problem</span>
+  <h2 class="section-title">Why population growth matters more than ever</h2>
+  <p class="section-intro">
+    We live on a planet with finite land, water, energy and biodiversity. Every new human born has a footprint — and collectively, we are already exceeding what Earth can regenerate.
+  </p>
+
+  <!-- Block 1: Planetary limits -->
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path d="M2 12h20M12 2c-2.8 3-4 6-4 10s1.2 7 4 10M12 2c2.8 3 4 6 4 10s-1.2 7-4 10"/></svg>
+      </div>
+      <h3>Water scarcity</h3>
+      <p>Over 2 billion people already live in water-stressed regions. Population growth accelerates this crisis faster than technology can compensate. By 2050, up to 3.5 billion people could face water shortages.</p>
+      <span class="card-stat">2B people affected today</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8c0 4-3 6-5 8H7c-2-2-5-4-5-8a10 10 0 0 1 20 0z"/><path d="M9 22h6M12 16v6"/></svg>
+      </div>
+      <h3>Deforestation</h3>
+      <p>10 million hectares of forest disappear each year to support growing human demand for food, energy and land. That is an area roughly the size of South Korea — lost every twelve months.</p>
+      <span class="card-stat">10M hectares lost per year</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h.01M4 8h.01M20 8h.01M12 12h.01M8 16h.01M16 16h.01"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </div>
+      <h3>Climate pressure</h3>
+      <p>More people means more consumption, more emissions, and more pressure on systems already at their breaking point. Population growth and per-capita consumption are the two compounding drivers of climate change.</p>
+      <span class="card-stat">Largest compounding factor</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><path d="M15 3h6v6M10 14L21 3"/></svg>
+      </div>
+      <h3>Biodiversity loss</h3>
+      <p>Human expansion is the leading cause of species extinction. We are living through the sixth mass extinction event in Earth's history — driven by habitat destruction, pollution and resource overconsumption.</p>
+      <span class="card-stat">6th mass extinction underway</span>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- Block 2: The Economic Myth -->
+  <div class="myth-header">
+    <div>
+      <span class="myth-tag">The economic myth</span>
+      <h2 class="myth-title">You are being told growth is necessary.<br>The data says otherwise.</h2>
+      <p class="myth-intro">
+        Economists, governments and media outlets consistently frame population decline as a crisis. Behind that narrative lie vested interests — not evidence. Here is what the numbers actually show.
+      </p>
+    </div>
+  </div>
+
+  <div class="myth-grid">
+    <div class="myth-card">
+      <div class="myth-card-num">01</div>
+      <h3>The aging panic machine</h3>
+      <p>
+        The idea that aging populations spell economic doom is a media staple — repeated without scrutiny. Yet countries like Japan and Germany have maintained high standards of living, technological output and human development despite decades of demographic stagnation.
+      </p>
+      <blockquote>
+        Japan's population has been shrinking since 2010. Its GDP <strong>per capita</strong> has grown consistently. The panic is about GDP totals — not about the wellbeing of actual people.
+      </blockquote>
+    </div>
+    <div class="myth-card">
+      <div class="myth-card-num">02</div>
+      <h3>More people, less prosperity</h3>
+      <p>
+        GDP growth with a growing population does not mean individuals are better off. What matters is GDP per capita — and the data consistently shows that slower population growth correlates with higher individual prosperity, better healthcare and stronger educational outcomes.
+      </p>
+      <blockquote>
+        South Korea, one of the world's fastest-aging nations, has a GDP per capita <strong>10 times higher</strong> than it was in 1980. Population growth is not the engine of prosperity — productivity and education are.
+      </blockquote>
+    </div>
+    <div class="myth-card">
+      <div class="myth-card-num">03</div>
+      <h3>Your tax dollars, their babies</h3>
+      <p>
+        Dozens of governments actively subsidize reproduction — offering cash payments, tax breaks and housing benefits for each child born. Hungary spends 5% of its GDP on pro-natalist policies. Poland, Russia, South Korea and several others have similar programs. Birth rates remain largely unaffected.
+      </p>
+      <blockquote>
+        Hungary has spent over <strong>$25 billion</strong> on pro-natalist incentives since 2010. Its total fertility rate has barely moved — from 1.23 to 1.52. Meanwhile, its ecological footprint keeps growing.
+      </blockquote>
+    </div>
+    <div class="myth-card">
+      <div class="myth-card-num">04</div>
+      <h3>Follow the money</h3>
+      <p>
+        Who benefits from population growth? Not the environment. Not future generations. The primary beneficiaries are states (more taxpayers), corporations (more consumers), and pension systems built on unsustainable demographic assumptions. The pressure to grow is a structural incentive — not a natural law.
+      </p>
+      <blockquote>
+        Automation and AI are already replacing the labor that growing populations were supposed to provide. The demographic argument for pro-natalism is becoming <strong>economically obsolete</strong> — even on its own terms.
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">finite<em>space</em>.org</div>
+  <p>Educational content. Not affiliated with any political group.</p>
+  <p><a href="#">Privacy</a> · <a href="#">Contact</a> · © 2026</p>
+</footer>
+
+</body>
+</html>
